@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="ZeroToken Router — a zero-token-first hybrid AI agent for AMD ACT II Track 1.">
+  <title>ZeroToken Router</title>
+  <style>
+    :root { color-scheme: dark; --bg:#080b0f; --panel:#101720; --ink:#eef6f3; --muted:#9fb1ad; --green:#65f0b4; --amber:#ffbd66; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.6 Inter,system-ui,sans-serif; background:radial-gradient(circle at 20% 0,#123027 0,transparent 38%),var(--bg); color:var(--ink); }
+    main { width:min(1080px,calc(100% - 32px)); margin:auto; padding:72px 0; }
+    .eyebrow { color:var(--green); text-transform:uppercase; letter-spacing:.18em; font-size:.78rem; font-weight:700; }
+    h1 { max-width:820px; font-size:clamp(3rem,9vw,7rem); line-height:.92; letter-spacing:-.06em; margin:.25em 0; }
+    .lead { max-width:700px; color:var(--muted); font-size:1.2rem; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:48px 0; }
+    article { padding:24px; border:1px solid #26353c; border-radius:20px; background:linear-gradient(145deg,#121b24cc,#0d1218cc); }
+    article strong { display:block; color:var(--green); font-size:2rem; }
+    .route { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:22px; border:1px solid #26353c; border-radius:20px; }
+    .node { padding:12px 16px; border-radius:999px; background:var(--panel); }
+    .local { border:1px solid var(--green); }
+    .remote { border:1px solid var(--amber); }
+    .arrow { color:var(--muted); }
+    footer { margin-top:64px; color:var(--muted); }
+    a { color:var(--green); }
+    @media (max-width:720px) { .grid { grid-template-columns:1fr; } main { padding-top:42px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">AMD Developer Hackathon ACT II · Track 1</div>
+    <h1>Prove locally. Escalate only when necessary.</h1>
+    <p class="lead">ZeroToken Router answers suitable tasks inside its own container and spends Fireworks tokens only when a specialist model materially protects accuracy.</p>
+    <section class="grid" aria-label="Constraints">
+      <article><strong>8</strong> capability categories</article>
+      <article><strong>0</strong> scored tokens for local inference</article>
+      <article><strong>4 GB</strong> grading memory ceiling</article>
+    </section>
+    <section class="route" aria-label="Routing architecture">
+      <span class="node">Task</span><span class="arrow">→</span>
+      <span class="node">Deterministic router</span><span class="arrow">→</span>
+      <span class="node local">Local Qwen</span><span>or</span>
+      <span class="node remote">MiniMax / Kimi</span><span class="arrow">→</span>
+      <span class="node">Valid result</span>
+    </section>
+    <footer>Built for reproducible <code>linux/amd64</code> scoring. <a href="https://github.com/">Source repository</a></footer>
+  </main>
+</body>
+</html>
+
