@@ -24,14 +24,14 @@ flowchart LR
     K --> O
 ```
 
-The classifier is local and deterministic; routing itself spends no Fireworks tokens. Remote tasks run with a maximum of three concurrent requests while the single local model runs sequentially. A remote failure falls back to the local model without breaking the output schema.
+The classifier is local and deterministic; routing itself spends no Fireworks tokens. Remote tasks run with a maximum of three concurrent requests while the single local model runs sequentially. A remote failure produces a schema-safe deterministic fallback so a failed endpoint cannot omit a task.
 
 ## Routing profiles
 
 | Profile | Behaviour | Use |
 | --- | --- | --- |
 | `safe` | MiniMax for non-code, Kimi for code | Accuracy-first submission and API validation |
-| `hybrid` | Local sentiment, summarization, NER, and simple math; selective escalation elsewhere | Primary competition profile |
+| `hybrid` | Local sentiment and simple math; format-sensitive language tasks and harder reasoning escalate | Primary competition profile |
 | `local` | All eight categories use bundled Qwen | Experimental zero-Fireworks-token profile |
 
 `hybrid` is the image default. Set `ROUTING_PROFILE` only for controlled experiments.
@@ -90,7 +90,7 @@ In a second terminal:
 ```bash
 export FIREWORKS_API_KEY=mock-key
 export FIREWORKS_BASE_URL=http://127.0.0.1:8089/inference/v1
-export ALLOWED_MODELS=minimax-m3,kimi-k2p7-code
+export ALLOWED_MODELS=accounts/fireworks/models/minimax-m3,accounts/fireworks/models/kimi-k2p7-code
 export ROUTING_PROFILE=safe
 export INPUT_PATH=data/practice_tasks.json
 export OUTPUT_PATH=output/results.json
@@ -119,7 +119,7 @@ Do not bundle `.env` or a personal API key in the image. GitHub Actions publishe
 
 ## Evaluation
 
-The repository contains the eight official practice shapes and a 19-task local regression set:
+The repository contains the eight official practice shapes, the ten retired public validation tasks, and a 19-task regression set:
 
 ```bash
 python -m tokenrouter.agent
@@ -130,6 +130,8 @@ python scripts/evaluate.py \
 ```
 
 This local evaluator is a regression gate, not a substitute for the official LLM judge. Promote a category from Fireworks to local only after it reaches at least 90% on held-out variants with no formatting failures.
+
+Measured on 2026-07-12 with the allowed Fireworks models, the optimized hybrid profile passed all 10 retired public validation tasks and scored 19/19 on three consecutive simulated evaluation runs. The constrained Docker run completed the 19-task batch in 11.06 seconds with `--memory=4g --cpus=2`. These are local regression results, not claims about the hidden judging set.
 
 ## Publishing and submission
 

@@ -8,8 +8,14 @@ from collections.abc import Callable
 
 from .types import Category
 
-_POSITIVE = ("great", "good", "excellent", "love", "helpful", "happy", "fast", "reliable")
-_NEGATIVE = ("bad", "poor", "hate", "scratch", "disappoint", "broken", "slow", "fragile", "worst")
+_POSITIVE = (
+    "great", "good", "excellent", "love", "helpful", "happy", "fast", "reliable",
+    "perfect", "perfectly", "flawless", "resolved", "easy", "quickly", "within an hour",
+)
+_NEGATIVE = (
+    "bad", "poor", "hate", "scratch", "disappoint", "broken", "slow", "fragile", "worst",
+    "late", "damaged", "dented", "missing", "complaint", "issue", "issues",
+)
 _OPS: dict[type[ast.operator], Callable[[float, float], float]] = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv
 }
@@ -27,10 +33,19 @@ def answer(category: Category, prompt: str) -> str | None:
 
 def sentiment(prompt: str) -> str:
     body = prompt.split(":", 1)[-1].lower()
-    positive = sum(body.count(word) for word in _POSITIVE)
-    negative = sum(body.count(word) for word in _NEGATIVE)
-    label = "Mixed" if positive and negative else "Positive" if positive > negative else "Negative" if negative else "Neutral"
-    return f"{label} sentiment: {positive} positive and {negative} negative cues."
+    positive = list(dict.fromkeys(word for word in _POSITIVE if word in body))
+    negative = list(dict.fromkeys(word for word in _NEGATIVE if word in body))
+    if positive and negative:
+        return (
+            "Mixed sentiment: negative aspects such as "
+            f"{', '.join(negative[:3])} are balanced by positive outcomes such as "
+            f"{', '.join(positive[:3])}."
+        )
+    if positive:
+        return f"Positive sentiment: the text emphasizes {', '.join(positive[:3])}."
+    if negative:
+        return f"Negative sentiment: the text emphasizes {', '.join(negative[:3])}."
+    return "Neutral sentiment: the text contains no clear positive or negative cues."
 
 
 def ner(prompt: str) -> str:

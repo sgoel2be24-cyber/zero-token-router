@@ -6,20 +6,18 @@ from .types import Backend, Category, RouteDecision, RoutingProfile, Task
 
 
 _MAX_TOKENS: dict[Category, int] = {
-    Category.FACTUAL: 180,
-    Category.MATH: 220,
-    Category.SENTIMENT: 120,
-    Category.SUMMARIZATION: 180,
-    Category.NER: 180,
+    Category.FACTUAL: 320,
+    Category.MATH: 320,
+    Category.SENTIMENT: 180,
+    Category.SUMMARIZATION: 300,
+    Category.NER: 260,
     Category.CODE_DEBUGGING: 420,
-    Category.LOGIC: 260,
+    Category.LOGIC: 320,
     Category.CODE_GENERATION: 420,
 }
 
 _LOCAL_HYBRID = {
     Category.SENTIMENT,
-    Category.SUMMARIZATION,
-    Category.NER,
 }
 
 _CODE = {Category.CODE_DEBUGGING, Category.CODE_GENERATION}

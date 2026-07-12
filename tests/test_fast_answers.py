@@ -19,3 +19,13 @@ def test_fast_local_paths_cover_practice_shapes() -> None:
         "Three friends, Sam, Jo, and Lee, each own a different pet: cat, dog, bird. Sam does not own the bird. Jo owns the dog. Who owns the cat?",
     )
     assert logic and "Sam owns cat" in logic
+
+
+def test_mixed_sentiment_names_both_sides() -> None:
+    result = answer(
+        Category.SENTIMENT,
+        "Classify sentiment: The box was dented and the manual was missing, but the device was flawless.",
+    )
+    assert result
+    assert result.startswith("Mixed sentiment:")
+    assert "dented" in result and "flawless" in result

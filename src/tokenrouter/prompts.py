@@ -3,7 +3,12 @@ from __future__ import annotations
 from .types import Category
 
 
-REMOTE_SYSTEM = "Answer accurately and concisely. Follow every requested format exactly."
+REMOTE_SYSTEM = (
+    "Answer the task directly and accurately. Follow every requested format exactly. "
+    "Do not add headings, preambles, tables, or restate the prompt. Keep the answer under "
+    "120 words unless the user explicitly requires a longer format. For calculations, give "
+    "the result and only the essential arithmetic."
+)
 
 _LOCAL_SYSTEMS: dict[Category, str] = {
     Category.FACTUAL: "Answer the factual question directly and accurately.",
@@ -19,4 +24,3 @@ _LOCAL_SYSTEMS: dict[Category, str] = {
 
 def local_system(category: Category) -> str:
     return _LOCAL_SYSTEMS[category]
-

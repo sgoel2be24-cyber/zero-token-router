@@ -55,3 +55,15 @@ def test_long_summary_escalates_in_hybrid() -> None:
     )
     assert decision.category is Category.SUMMARIZATION
     assert decision.backend is Backend.FIREWORKS
+
+
+@pytest.mark.parametrize(
+    "prompt",
+    [
+        "Summarize this text in two sentences: Important source text.",
+        "Extract all named entities and their types from: Sundar Pichai joined Google.",
+    ],
+)
+def test_format_sensitive_language_tasks_escalate_in_hybrid(prompt: str) -> None:
+    decision = decide(Task("t", prompt), RoutingProfile.HYBRID, CATALOG)
+    assert decision.backend is Backend.FIREWORKS
